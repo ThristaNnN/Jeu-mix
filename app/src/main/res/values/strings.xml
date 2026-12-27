@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Neon Bounce</string>
+    <string name="score_format">Score : %1$d</string>
+    <string name="best_score_format">Record : %1$d</string>
+    <string name="ready_title">NEON BOUNCE</string>
+    <string name="ready_instruction_one">Glissez pour diriger vos rebonds</string>
+    <string name="ready_instruction_two">Évitez les obstacles et ne tombez pas</string>
+    <string name="play_prompt">Touchez pour jouer</string>
+    <string name="pause_title">PAUSE</string>
+    <string name="resume_prompt">Touchez pour reprendre</string>
+    <string name="game_over_title">PARTIE TERMINÉE</string>
+    <string name="restart_prompt">Touchez pour rejouer</string>
+</resources>
