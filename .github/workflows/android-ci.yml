@@ -20,6 +20,10 @@ jobs:
   test-and-build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      SDK_MANAGER: /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -30,8 +34,11 @@ jobs:
           java-version: "17"
           cache: gradle
       - name: Accept SDK licenses
-        run: yes | sdkmanager --licenses > /dev/null || true
+        run: |
+          test -x "$SDK_MANAGER"
+          yes | "$SDK_MANAGER" --licenses > /dev/null || true
       - name: Install Android SDK 34
-        run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+        run: |
+          "$SDK_MANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
       - name: Run tests, lint and build
         run: ./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon
